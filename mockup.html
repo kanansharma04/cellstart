@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CellStart - ChronoNAD+ | Unlock Your Cellular Potential</title>
+    <style>
+        /* Animation for benefits images */
+        @keyframes benefitFadeIn {
+            0% { opacity: 0; transform: scale(0.95) translateY(40px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .benefit-img.fade-in.visible img {
+            animation: benefitFadeIn 1.2s cubic-bezier(.42,0,.58,1) forwards;
+        }
+        h1, h2, h3 {
+            color: #002f5c !important;
+        }
+        /* Font Fallbacks - Using web-safe fonts as fallbacks */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Animation for hero text and image */
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes floatIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.95) translateY(40px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .hero-text.fade-in.visible {
+            animation: fadeInUp 1s cubic-bezier(.42, 0, .58, 1) forwards;
+        }
+
+        .hero-image.fade-in.visible img {
+            animation: floatIn 1.2s cubic-bezier(.42, 0, .58, 1) forwards;
+        }
+
+        /* Animated gradient border and revolving effect for hero image */
+        @keyframes heroBorderRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .hero-image-gradient-box {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 400px;
+            height: 400px;
+            padding: 32px;
+            background: linear-gradient(135deg, #002f5c 0%, #0057a6 60%, #3ec6ff 100%);
+            border-radius: 50%;
+            box-shadow: 0 12px 40px rgba(0,47,92,0.22), 0 0 48px #3ec6ff66 inset;
+            overflow: visible;
+        }
+        .hero-image-gradient-box::before {
+            content: '';
+            position: absolute;
+            top: -12px; left: -12px; right: -12px; bottom: -12px;
+            border-radius: 50%;
+            border: 6px solid;
+            border-image: linear-gradient(120deg, #3ec6ff 0%, #fff 40%, #0057a6 80%, #3ec6ff 100%) 1;
+            box-shadow: 0 0 36px #3ec6ffcc, 0 4px 24px #002f5c66, 0 0 24px #fff6 inset;
+            pointer-events: none;
+            opacity: 0.95;
+            z-index: 1;
+            animation: heroBorderRotate 8s linear infinite;
+        }
+        .hero-image-gradient-box img {
+            position: relative;
+            z-index: 2;
+            width: 320px;
+            height: 320px;
+            object-fit: cover;
+            border-radius: 50%;
+            box-shadow: 0 8px 32px rgba(0,87,166,0.22);
+            background: #fff;
+        }
+
+        body {
+            /* font-family: 'Source Sans Pro', Arial, sans-serif; */
+            font-weight: 400;
+            line-height: 1.6;
+            color: #0057a6;
+            background: #fff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header with animated gradient background */
+        @keyframes headerGradientMove {
+            0% {
+                background-position: 0% 50%;
+            }
+            100% {
+                background-position: 100% 50%;
+            }
+        }
+        .header {
+            background: #002f5c;
+            color: #fff;
+            backdrop-filter: blur(2px);
+            padding: 1.2rem 0 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 24px rgba(0,47,92,0.12);
+            border-bottom-left-radius: 24px;
+            border-bottom-right-radius: 24px;
+            overflow: hidden;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .logo {
+            font-family: 'Cabin', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-weight: 600;
+            font-size: 2rem;
+            color: #fff;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 12px rgba(62,198,255,0.18);
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            position: relative;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #fff;
+            font-family: 'Cabin', Arial, sans-serif;
+            font-weight: 600;
+            position: relative;
+            padding: 0.3rem 0.8rem;
+            border-radius: 18px;
+            transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+        }
+        .nav-links a::after {
+            content: '';
+            display: block;
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #3ec6ff 0%, #0057a6 100%);
+            transition: width 0.3s, left 0.3s;
+        }
+        .nav-links a:hover {
+            background: rgba(62,198,255,0.12);
+            color: #fff;
+            box-shadow: 0 2px 12px rgba(62,198,255,0.10);
+        }
+        .nav-links a:hover::after {
+            width: 80%;
+            left: 10%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: #fff;
+            color: #0057a6;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            display: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-family: 'Poppins', Helvetica, Arial, sans-serif;
+            font-weight: 700;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-family: 'Poppins', Helvetica, Arial, sans-serif;
+            font-weight: 400;
+            font-size: clamp(1.1rem, 2vw, 1.3rem);
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(90deg, #0057a6 0%, #3ec6ff 100%);
+            color: #fff;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            box-shadow: 0 4px 24px rgba(62,198,255,0.25), 0 0 12px #3ec6ff inset;
+            position: relative;
+            overflow: hidden;
+            transition: background 0.3s, box-shadow 0.3s, transform 0.2s;
+        }
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(120deg, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0.1) 100%);
+            opacity: 0.7;
+            border-radius: 50px;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .cta-button:hover {
+            background: linear-gradient(90deg, #3ec6ff 0%, #0057a6 100%);
+            color: #fff;
+            box-shadow: 0 8px 32px rgba(62,198,255,0.35), 0 0 24px #3ec6ff inset;
+            transform: translateY(-2px) scale(1.04);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 6rem 0;
+            background: #fff;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            background: #fff;
+            box-shadow: none;
+            transition: none;
+        }
+
+        .feature-card:hover {}
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .feature-card h3 {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-weight: 600;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #0057a6;
+        }
+
+        .feature-card p {
+            font-family: 'Source Sans Pro', Arial, sans-serif;
+            font-weight: 400;
+            color: #0057a6;
+            line-height: 1.7;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-weight: 700;
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: #0057a6;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-family: 'Source Sans Pro', Arial, sans-serif;
+            font-weight: 400;
+            text-align: center;
+            font-size: 1.2rem;
+            color: #0057a6;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Footer */
+        .footer {
+            background: #002f5c;
+            color: #fff;
+            padding: 3rem 0 0 0;
+            text-align: center;
+            border-radius: 0 0 32px 32px;
+            box-shadow: 0 8px 32px rgba(0,47,92,0.18);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+            background: linear-gradient(120deg, rgba(255,255,255,0.08) 0%, rgba(0,47,92,0.12) 100%);
+            border-radius: 24px;
+            box-shadow: 0 2px 16px rgba(0,47,92,0.10);
+            padding: 2rem;
+        }
+
+        .footer-section h4 {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #fff;
+            text-shadow: 0 2px 8px rgba(0,47,92,0.18);
+        }
+
+        .footer-section p,
+        .footer-section a {
+            font-family: 'Source Sans Pro', Arial, sans-serif;
+            font-weight: 400;
+            color: #fff;
+            text-decoration: none;
+            line-height: 1.8;
+            text-shadow: 0 1px 6px rgba(0,47,92,0.10);
+        }
+
+        .footer-section a:hover {
+            color: #fff;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #fff;
+            padding-top: 2rem;
+            color: #fff;
+            background: #002f5c;
+            border-radius: 0 0 32px 32px;
+            box-shadow: 0 2px 16px rgba(0,47,92,0.12);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .container { padding: 0 10px; }
+            .hero-main { gap: 2rem !important; padding-top: 80px !important; }
+            .hero-image-gradient-box { width: 320px; height: 320px; padding: 18px; }
+            .hero-image-gradient-box img { width: 220px; height: 220px; }
+            .science img, .benefit-img img, .features img { max-width: 480px !important; height: auto !important; }
+        }
+        @media (max-width: 900px) {
+            .hero-main { flex-direction: column !important; text-align: center !important; padding-top: 70px !important; gap: 1.2rem !important; }
+            .hero-text { text-align: center !important; margin-bottom: 2rem; }
+            .hero-image { justify-content: center !important; }
+            .hero-image-gradient-box { width: 240px; height: 240px; padding: 10px; }
+            .hero-image-gradient-box img { width: 160px; height: 160px; }
+            .features-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .section-title { font-size: 2rem !important; }
+            .science img, .benefit-img img, .features img { max-width: 320px !important; height: auto !important; }
+        }
+        @media (max-width: 768px) {
+            .container { padding: 0 4px; }
+            .header-content { flex-direction: column; gap: 0.5rem; }
+            .logo img { height: 32px !important; }
+            .hero-main { padding-top: 40px !important; gap: 0.8rem !important; }
+            .hero-image-gradient-box { width: 180px; height: 180px; padding: 6px; }
+            .hero-image-gradient-box img { width: 110px; height: 110px; }
+            .cta-button { padding: 0.7rem 1.2rem !important; font-size: 1rem !important; }
+            .features-grid { grid-template-columns: 1fr; gap: 1.2rem; }
+            .section-title { font-size: 1.3rem !important; }
+            .section-subtitle { font-size: 1rem !important; }
+            .benefit-img img, .science img, .features img { max-width: 180px !important; height: auto !important; }
+        }
+        @media (max-width: 480px) {
+            .container { padding: 0 2px; }
+            .header-content { flex-direction: column; gap: 0.3rem; }
+            .logo img { height: 24px !important; }
+            .hero-main { padding-top: 24px !important; gap: 0.5rem !important; }
+            .hero-image-gradient-box { width: 110px; height: 110px; padding: 2px; }
+            .hero-image-gradient-box img { width: 60px; height: 60px; }
+            .cta-button { padding: 0.5rem 0.8rem !important; font-size: 0.8rem !important; }
+            .features-grid { grid-template-columns: 1fr; gap: 0.7rem; }
+            .section-title { font-size: 1rem !important; }
+            .section-subtitle { font-size: 0.8rem !important; }
+            .benefit-img img, .science img, .features img { max-width: 90px !important; height: auto !important; }
+        }
+        /* Navbar toggle styles */
+        .nav-toggle { display: none; background: transparent; border: none; outline: none; cursor: pointer; padding: 0 8px; }
+        @media (max-width: 900px) {
+            .nav-toggle { display: inline-block !important; }
+            .nav-links { display: none; }
+            .nav-links.nav-open { display: flex !important; flex-direction: column; position: absolute; top: 60px; right: 16px; background: linear-gradient(120deg, #002f5c 0%, #0057a6 100%); padding: 18px 24px; border-radius: 18px; box-shadow: 0 4px 24px #002f5c44; z-index: 999; }
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Animation for elements coming into view */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header with animated background -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="images/cellstartlogo2.png" alt="CellStart Logo"
+                        style="height:44px; vertical-align:middle; margin-right:12px; filter: drop-shadow(0 2px 8px #3ec6ff88);">
+                     
+                </div>
+                <nav>
+                    <button class="nav-toggle" aria-label="Toggle navigation">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect y="7" width="32" height="4" rx="2" fill="#fff"/><rect y="15" width="32" height="4" rx="2" fill="#fff"/><rect y="23" width="32" height="4" rx="2" fill="#fff"/></svg>
+                    </button>
+                    <ul class="nav-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#benefits">Benefits</a></li>
+                        <li><a href="#science">Science</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <!-- Animated header background shapes -->
+                <div style="position:absolute;top:-40px;right:-60px;z-index:0;pointer-events:none;">
+                    <svg width="180" height="120" viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <ellipse cx="90" cy="60" rx="80" ry="40" fill="url(#headerGrad1)" opacity="0.22">
+                        </ellipse>
+                        <defs>
+                            <linearGradient id="headerGrad1" x1="0" y1="0" x2="180" y2="120" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#3ec6ff" />
+                                <stop offset="1" stop-color="#002f5c" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div style="position:absolute;bottom:-32px;left:-60px;z-index:0;pointer-events:none;">
+                    <svg width="120" height="80" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <ellipse cx="60" cy="40" rx="50" ry="20" fill="url(#headerGrad2)" opacity="0.18">
+                        </ellipse>
+                        <defs>
+                            <linearGradient id="headerGrad2" x1="0" y1="0" x2="120" y2="80" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#0057a6" />
+                                <stop offset="1" stop-color="#3ec6ff" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg-animations" style="position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:hidden;">
+            <!-- Animated SVG shapes behind hero text -->
+            <svg width="100%" height="100%" viewBox="0 0 1200 600" preserveAspectRatio="none" style="position:absolute;left:0;top:0;width:100%;height:100%;">
+                <ellipse cx="350" cy="220" rx="180" ry="80" fill="url(#heroGrad1)" opacity="0.18">
+                    <animate attributeName="cx" values="350;370;350" dur="7s" repeatCount="indefinite" />
+                </ellipse>
+                <ellipse cx="700" cy="400" rx="140" ry="60" fill="url(#heroGrad2)" opacity="0.14">
+                    <animate attributeName="cy" values="400;420;400" dur="8s" repeatCount="indefinite" />
+                </ellipse>
+                <ellipse cx="900" cy="180" rx="90" ry="40" fill="url(#heroGrad3)" opacity="0.12">
+                    <animate attributeName="rx" values="90;110;90" dur="6s" repeatCount="indefinite" />
+                </ellipse>
+                <defs>
+                    <linearGradient id="heroGrad1" x1="0" y1="0" x2="600" y2="400" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#3ec6ff" />
+                        <stop offset="1" stop-color="#0057a6" />
+                    </linearGradient>
+                    <linearGradient id="heroGrad2" x1="0" y1="0" x2="600" y2="400" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#002f5c" />
+                        <stop offset="1" stop-color="#3ec6ff" />
+                    </linearGradient>
+                    <linearGradient id="heroGrad3" x1="0" y1="0" x2="600" y2="400" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#0057a6" />
+                        <stop offset="1" stop-color="#3ec6ff" />
+                    </linearGradient>
+                </defs>
+            </svg>
+        </div>
+        <div class="hero-main"
+            style="display: flex; align-items: center; justify-content: center; gap: 3rem; max-width: 1200px; margin: 0 auto; padding-top: 100px; position:relative; z-index:1;">
+            <div class="hero-text fade-in" style="flex: 1; text-align: left; position:relative; z-index:2;">
+                <h1>Why Is NAD+ Your Cellular Fuel?</h1>
+                <p>Restore your cellular energy and vitality with ChronoNAD+. The key to a more vibrant you lies in your
+                    cells.</p>
+                <a href="#benefits" class="cta-button">Discover The Formula</a>
+            </div>
+            <div class="hero-image fade-in" style="flex: 1; display: flex; justify-content: center; align-items: center; position:relative; z-index:2;">
+                <div class="hero-image-gradient-box">
+                    <img src="images/product.png" alt="Product">
+                </div>
+            </div>
+        </div>
+    </section>
+    
+  
+    <!-- Science Section -->
+    <section class="science" id="science" style="padding: 60px 0; background: #f8fafc;">
+        <div class="container" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 48px;">
+            <div style="flex:1; min-width:280px; max-width:500px;">
+                <img src="images/graph.png" alt="Science Graph" style="width:100%; max-width:480px; border-radius:16px; box-shadow:0 4px 32px rgba(0,87,166,0.10);">
+            </div>
+            <div style="flex:1; min-width:280px; max-width:500px;">
+                <h2 style="font-family:'Poppins', Arial, sans-serif; font-weight:600; color:#0057a6; font-size:2rem; margin-bottom:1rem;">The Science Behind NAD+ & ChronoNAD+</h2>
+                <p style="font-family:'Source Sans Pro', Arial, sans-serif; font-weight:400; color:#0057a6; font-size:1.15rem; line-height:1.7;">NAD+ (Nicotinamide Adenine Dinucleotide) is a vital coenzyme found in every cell of your body. It plays a key role in energy production, cellular repair, and healthy aging. As shown in the graph, NAD+ levels naturally decline with age, impacting cellular vitality and resilience. ChronoNAD+ is formulated to help restore and maintain optimal NAD+ levels, supporting your body's natural energy and repair processes for a healthier, more vibrant life.</p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Features Section -->
+    <section class="features" id="benefits">
+        <div class="container">
+            <h2 class="section-title">Unlock Your Cellular Potential</h2>
+            <p class="section-subtitle">ChronoNAD+ is scientifically formulated to support your body's natural energy
+                production at the cellular level</p>
+            <div style="width:100%;display:flex;justify-content:center;align-items:center;margin:24px 0 32px 0;">
+                <img src="images/cards.png" alt="Cards" style="max-width:98vw;width:1000px;border-radius:18px;box-shadow:0 4px 32px rgba(0,87,166,0.10);">
+            </div>
+        </div>
+    </section>
+  <!-- Benefits Section -->
+    <section class="benefits" id="benefits" style="padding: 60px 0; background: #f8fafc;">
+        <h2 class="section-title">Benefits</h2>
+        <div class="container" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 48px;">
+            <div class="benefit-img fade-in" style="flex:1; min-width:280px; max-width:500px; display:flex; justify-content:center; align-items:center;">
+                <img src="images/flowchart.gif" alt="Flowchart" style="width:100%; max-width:800px; height:500px; border-radius:16px; box-shadow:0 4px 32px rgba(0,87,166,0.10); opacity:0; object-fit:cover;">
+            </div>
+            <div class="benefit-img fade-in" style="flex:1; min-width:280px; max-width:500px; display:flex; justify-content:center; align-items:center;">
+                <img src="images/bargraphGif.gif" alt="Bar Graph" style="width:100%; max-width:800px; height:500px; border-radius:16px; box-shadow:0 4px 32px rgba(0,87,166,0.10); opacity:0; object-fit:cover;">
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>CellStart</h4>
+                    <p>Pioneering cellular health through innovative NAD+ supplementation. Your journey to optimal
+                        vitality starts here.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Product</h4>
+                    <p><a href="#">ChronoNAD+</a></p>
+                    <p><a href="#">How It Works</a></p>
+                    <p><a href="#">Clinical Studies</a></p>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <p><a href="#">FAQ</a></p>
+                    <p><a href="#">Contact Us</a></p>
+                    <p><a href="#">Shipping Info</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 CellStart. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all fade-in elements
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Mobile navbar toggle
+        function handleNavToggle() {
+            const navToggle = document.querySelector('.nav-toggle');
+            const navLinks = document.querySelector('.nav-links');
+            if (!navToggle || !navLinks) return;
+            function toggleNav() {
+                if (window.innerWidth <= 900) {
+                    if (navLinks.style.display === 'flex') {
+                        navLinks.style.display = 'none';
+                    } else {
+                        navLinks.style.display = 'flex';
+                        navLinks.style.flexDirection = 'column';
+                        navLinks.style.position = 'absolute';
+                        navLinks.style.top = '60px';
+                        navLinks.style.right = '16px';
+                        navLinks.style.background = 'linear-gradient(120deg, #002f5c 0%, #0057a6 100%)';
+                        navLinks.style.padding = '18px 24px';
+                        navLinks.style.borderRadius = '18px';
+                        navLinks.style.boxShadow = '0 4px 24px #002f5c44';
+                        navLinks.style.zIndex = '999';
+                    }
+                }
+            }
+            navToggle.addEventListener('click', toggleNav);
+            // Responsive check to reset nav on resize
+            function checkScreen() {
+                if (window.innerWidth > 900) {
+                    navLinks.style.display = 'flex';
+                    navLinks.style.flexDirection = 'row';
+                    navLinks.style.position = 'static';
+                    navLinks.style.background = 'none';
+                    navLinks.style.padding = '0';
+                    navLinks.style.borderRadius = '0';
+                    navLinks.style.boxShadow = 'none';
+                } else {
+                    navLinks.style.display = 'none';
+                }
+            }
+            window.addEventListener('resize', checkScreen);
+            checkScreen();
+        }
+        handleNavToggle();
+
+        // CTA button click tracking (placeholder)
+        document.querySelector('.cta-button').addEventListener('click', function (e) {
+            // Add analytics tracking here if needed
+            console.log('CTA button clicked');
+        });
+    </script>
+</body>
+
+</html>
